@@ -2,7 +2,7 @@
 /**
  * Plugin Name: LEDAJANS WhatsApp Sohbet
  * Description: Sohbette yazılan mesajı +90 544 943 57 46 numarasına WhatsApp taslağı olarak açar. Sayfadaki WhatsApp bağlantılarını bu numaraya çevirir.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: LEDAJANS
  */
 
