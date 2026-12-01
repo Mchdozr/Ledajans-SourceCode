@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LED Ekran | LEDAJANS</title>
+  <style>
+    body{margin:0;font-family:system-ui,sans-serif;background:#f8fafc;color:#0f172a}
+    main{max-width:720px;margin:0 auto;padding:48px 20px 120px}
+    h1{font-size:32px;margin:0 0 8px}
+    p{line-height:1.5}
+    .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+    a.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;border:1px solid #e5e7eb;color:#0f172a;text-decoration:none;font-weight:700}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>LED ekran</h1>
+    <p>Eski WhatsApp düğmeleri yeni numaraya dönmeli. Arama bağlantısı aynı kalır.</p>
+    <div class="row">
+      <a id="old-wa" class="btn" href="https://wa.me/905438795108">WhatsApp teklif</a>
+      <a id="old-web" class="btn" href="https://web.whatsapp.com/send?phone=9005438795108">Eski ikon</a>
+      <a id="keep-tel" class="btn" href="tel:+905438795108">Ara</a>
+      <a id="keep-link" class="btn" href="https://linktr.ee/ledajans">Bağlantılar</a>
+    </div>
+    <div class="la-fab" id="la-fab"><a href="https://web.whatsapp.com/send?phone=9005438795108">eski fab</a></div>
+  </main>
+  <script>
+    fetch("/plugins/ledajans-whatsapp-chat/snippet.html").then(function (r) { return r.text(); }).then(function (html) {
+      var tpl = document.createElement("template");
+      tpl.innerHTML = html;
+      var scripts = tpl.content.querySelectorAll("script");
+      var code = [];
+      scripts.forEach(function (s) { code.push(s.textContent); s.remove(); });
+      document.body.appendChild(tpl.content);
+      code.forEach(function (src) {
+        var n = document.createElement("script");
+        n.text = src;
+        document.body.appendChild(n);
+      });
+      document.documentElement.setAttribute("data-preview-ready", "1");
+    });
+  </script>
+</body>
+</html>
