@@ -609,12 +609,13 @@
     log.appendChild(bubble);
     field.value = "";
     fallback.hidden = true;
-    var popup = window.open(url, "_blank", "noopener,noreferrer");
+    var popup = window.open(url, "_blank");
     if (!popup) {
       fallback.href = url;
       fallback.hidden = false;
       note.textContent = copy.blocked;
     } else {
+      try { popup.opener = null; } catch (err) {}
       note.textContent = copy.opened;
     }
   });
