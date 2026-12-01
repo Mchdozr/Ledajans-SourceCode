@@ -1,6 +1,6 @@
 <!-- WIDGET 1 — Elementor HTML widget'a TAMAMINI yapıştır. Push yok. 2026-09-22 -->
 <link rel="preload" as="image" href="https://ledajans.com/wp-content/uploads/2026/09/hero-stant-poster-mobile-1.webp" media="(max-width: 768px)" fetchpriority="high">
-<link rel="preload" as="image" href="https://ledajans.com/wp-content/uploads/2026/09/hero-stant-poster-1.webp" media="(min-width: 769px)" fetchpriority="high">
+<link rel="preload" as="image" href="https://ledajans.com/wp-content/uploads/2026/12/Luks-LEDAJANS-Fuar-Standi.png" media="(min-width: 769px)" fetchpriority="high"> <!-- pragma: allowlist secret -->
 <style>
 .la1.ledajans-hero {
   position: relative;
@@ -36,7 +36,7 @@
 }
 .la1-video.is-on { opacity: 1; }
 .la1-poster {
-  background: #0c0f14 url("https://ledajans.com/wp-content/uploads/2026/09/hero-stant-poster-1.webp") center 46% / cover no-repeat;
+  background: #0c0f14 url("https://ledajans.com/wp-content/uploads/2026/12/Luks-LEDAJANS-Fuar-Standi.png") center 46% / cover no-repeat; /* pragma: allowlist secret */
   background-position: 72% 46%;
 }
 .la1-mobile { display: none; }
@@ -216,8 +216,7 @@
 <section class="ledajans-hero la1" aria-label="LEDAJANS LED ekran">
   <div class="la1-poster"></div>
   <video class="la1-video" id="la1Video" muted playsinline webkit-playsinline preload="none"
-    data-poster="https://ledajans.com/wp-content/uploads/2026/09/hero-stant-poster-1.webp"
-    data-src="https://ledajans.com/wp-content/uploads/2026/09/hero-stant-1920.mp4"></video>
+    data-poster="https://ledajans.com/wp-content/uploads/2026/12/Luks-LEDAJANS-Fuar-Standi.png" data-src="https://ledajans.com/wp-content/uploads/2026/09/hero-stant-1920.mp4"></video> <!-- pragma: allowlist secret -->
   <div class="la1-mobile">
     <img src="https://ledajans.com/wp-content/uploads/2026/09/hero-stant-poster-mobile-1.webp" width="768" height="1024" alt="LEDAJANS fuar standı LED ekran" fetchpriority="high" decoding="async">
   </div>
@@ -308,8 +307,6 @@
   });
   video.addEventListener("ended", function () { playedOnce = true; freeze(); });
   video.addEventListener("play", function () { if (playedOnce) freeze(); });
-  if ("requestIdleCallback" in window) requestIdleCallback(loadAndPlay, { timeout: 4000 });
-  else setTimeout(loadAndPlay, 2500);
 })();
 </script>
 
