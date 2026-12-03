@@ -135,7 +135,6 @@ body .ledajans-header-phone-icon { color: var(--lx-o) !important; }
 /* ---------- 2. Butonlar ---------- */
 body .la1-btn-primary,
 body .ledajans-projects-btn:not(.ledajans-projects-btn-outline),
-body .ledajans-gallery-btn,
 body .lj-btn-primary,
 body .ledajans-hizli-buton:first-child,
 body .product-phone-button,
@@ -150,7 +149,6 @@ body .elementor-button.lx-primary {
 }
 body .la1-btn-primary::before,
 body .ledajans-projects-btn:not(.ledajans-projects-btn-outline)::before,
-body .ledajans-gallery-btn::before,
 body .lj-btn-primary::before,
 body .product-phone-button::before,
 body .elementor-button::before {
@@ -160,13 +158,11 @@ body .elementor-button::before {
 }
 body .la1-btn-primary:hover::before,
 body .ledajans-projects-btn:not(.ledajans-projects-btn-outline):hover::before,
-body .ledajans-gallery-btn:hover::before,
 body .lj-btn-primary:hover::before,
 body .product-phone-button:hover::before,
 body .elementor-button:hover::before { transform: translateX(120%); }
 body .la1-btn-primary:hover,
 body .ledajans-projects-btn:not(.ledajans-projects-btn-outline):hover,
-body .ledajans-gallery-btn:hover,
 body .lj-btn-primary:hover,
 body .product-phone-button:hover,
 body .wpcf7-submit:hover,
@@ -340,7 +336,7 @@ body .ledajans-project-image-wrap,
 body .ledajans-blog-card-image,
 body .products-card-inner .image,
 body .products-card-inner figure,
-body .gallery-two__image { overflow: hidden; }
+
 body .ledajans-project-card:hover img,
 body .ledajans-blog-card:hover img,
 body .products-card-inner:hover img,
