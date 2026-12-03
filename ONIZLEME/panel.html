@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>LEDAJANS Görünüm Önizlemesi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#F4F6F8;--surface:#fff;--sunk:#E9EDF2;--ink:#121821;--muted:#5A6676;--line:#D5DCE4;--accent:#F46F2C;--accent-ink:#B54A12;--blue:#1F4FD1;
+  --ok:#16794A;--ok-soft:#DDF2E6;--warn:#A35B00;--warn-soft:#FBEBD3;--bad:#B4232C;--bad-soft:#F8DEDF;
+  --fd:"Archivo",Arial,sans-serif;--fb:"IBM Plex Sans",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#0E1319;--surface:#151C25;--sunk:#1C2530;--ink:#E6EBF1;--muted:#97A3B3;--line:#2A3542;--accent-ink:#FFB48A;--blue:#7EA2FF;
+  --ok:#5BD596;--ok-soft:#143223;--warn:#F2B35A;--warn-soft:#3A2B12;--bad:#FF8A8F;--bad-soft:#3D1A1D;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--fb);padding:0 max(16px,env(safe-area-inset-left))}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 0 80px}
+h1,h2,h3{font-family:var(--fd);margin:0;line-height:1.15}h1{font-size:34px;font-weight:800}h2{font-size:24px;margin:36px 0 12px}h3{font-size:17px}
+.eb{font:12px var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.warn{background:var(--bad-soft);color:var(--bad);border-radius:8px;padding:12px 14px;font-weight:600;margin:14px 0}
+p{max-width:75ch;margin:6px 0}a{color:var(--blue)}code{font-family:var(--fm);font-size:.9em}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:10px}
+.pg{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pg b{font-family:var(--fm);font-size:13px}.pg span a{font-weight:600;margin-left:10px}
+.ch{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:10px 0;overflow:hidden}
+.ch .hd{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline;padding:12px 16px;border-bottom:1px solid var(--line)}
+.pill{font:11px var(--fm);padding:2px 7px;border-radius:4px;white-space:nowrap;background:var(--sunk);color:var(--muted)}
+.pill.t{background:var(--warn-soft);color:var(--warn)}.pill.g{background:var(--ok-soft);color:var(--ok)}
+.cols{display:grid;grid-template-columns:1fr 1fr}
+.cols>div{padding:12px 16px;font-size:14px}.cols>div+div{border-left:1px solid var(--line)}
+.cols .k{font:11px var(--fm);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);display:block;margin-bottom:4px}
+@media (max-width:700px){.cols{grid-template-columns:1fr}.cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+ul.notes{padding-left:18px;display:grid;gap:6px;max-width:80ch}
+</style>
+</head>
+<body><div class="wrap">
+<div class="eb">ledajans.com · yerel görünüm önizlemesi</div>
+<h1>Görünüm Önizlemesi</h1>
+<div class="warn">Canlı siteye hiçbir şey yazılmadı. Şu an önizlemede hiçbir değişiklik yok: bütün sayfalar 24.11.2026 canlı yedeğiyle birebir aynı.</div>
+<p>Geri alınan görünüm denemesi <code>ONIZLEME/_arsiv-gorunum/</code>, SEO önerileri <code>ONIZLEME/_arsiv-seo/</code> klasöründe saklanıyor.</p>
+
+<h2>Sayfalar</h2>
+<div class="pages" id="pages"></div>
+
+<h2>Ne değişti?</h2>
+<div id="list">Yükleniyor…</div>
+
+<h2>Notlar</h2>
+<ul class="notes" id="notes"></ul>
+
+<h2>Önceki SEO önizlemesi</h2>
+<p>Title, meta, H1 ve yönlendirme önerileri silinmedi, <code>ONIZLEME/_arsiv-seo/</code> klasöründe duruyor. Görmek isterseniz sunucuyu <code>python ONIZLEME/server.py --seo</code> ile başlatın.</p>
+</div>
+<script>
+(async function(){
+  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const d=await (await fetch("/_onizleme/degisiklikler.json")).json();
+  const ad={"/":"Anasayfa","/ic-mekan-led-ekran/":"İç mekan LED ekran","/dis-mekan-led-ekran/":"Dış mekan LED ekran","/rental-ekran/":"LED ekran kiralama",
+    "/cob-ekran/":"COB LED ekran","/ic-mekan-rgb-panel/":"İç mekan RGB panel","/dis-mekan-rgb-panel/":"Dış mekan RGB panel"};
+  document.getElementById("pages").innerHTML=Object.keys(d.sayfalar||{"/":1}).map(p=>`<div class="pg"><div><div>${esc(ad[p]||p)}</div><b>${esc(p)}</b></div><span><a href="/_once${esc(p)}">Önce</a><a href="${esc(p)}">Sonra →</a></span></div>`).join("");
+  document.getElementById("list").innerHTML=!d.degisiklikler.length?"<p>Aktif değişiklik yok.</p>":d.degisiklikler.map(c=>`<div class="ch"><div class="hd"><h3>${esc(c.baslik)}</h3><span class="pill">${esc(c.kapsam)}</span><span class="pill g">${esc(c.tur)}</span>${c.temsili?'<span class="pill t">temsilî görsel kullanıldı</span>':''}</div>
+    <div class="cols"><div><span class="k">Önce</span>${esc(c.once)}</div><div><span class="k">Sonra</span>${esc(c.sonra)}</div></div></div>`).join("");
+  document.getElementById("notes").innerHTML=(d.notlar||[]).map(n=>`<li>${esc(n)}</li>`).join("");
+})();
+</script>
+</body></html>
