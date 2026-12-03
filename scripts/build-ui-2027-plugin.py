@@ -9,7 +9,7 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UI = os.path.join(ROOT, "tasarim-onizleme", "ui")
 OUT = os.path.join(ROOT, "wordpress-ui-2027.php")
-VERSION = "1.0.0"
+VERSION = "2.0.0"
 
 css = open(os.path.join(UI, "ledajans-ui.css"), encoding="utf-8").read()
 js = open(os.path.join(UI, "ledajans-ui.js"), encoding="utf-8").read()

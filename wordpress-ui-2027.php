@@ -2,7 +2,7 @@
 /**
  * Plugin Name: LEDAJANS UI 2027
  * Description: Yeni görünüm katmanı — animasyon, kartlar, butonlar, tipografi. İçerik/görsel değiştirmez. Header turuncu kalır.
- * Version: 1.0.0
+ * Version: 2.0.0
  * Author: LEDAJANS
  *
  * Kaynak: tasarim-onizleme/ui/ (bu dosya scripts/build-ui-2027-plugin.py ile üretilir, elle düzenleme)
@@ -609,6 +609,332 @@ body.single-post .entry-title { letter-spacing: -.03em; }
   .lx-js .lx-reveal { opacity: 1 !important; transform: none !important; }
 }
 
+/* =====================================================================
+   v2 — CESUR KATMAN: LED piksel motifi, bölüm bölüm yeniden tasarım
+   ===================================================================== */
+:root {
+  --lx-led: radial-gradient(circle at 50% 50%, rgba(244, 111, 44, .55) 0 1.1px, transparent 1.6px);
+  --lx-led-w: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .16) 0 1px, transparent 1.5px);
+}
+
+/* ---- Başlık tipografisi: daha iri, daha sıkı ---- */
+body .ledajans-home-marquee-title,
+body .ledajans-projects-title,
+body .ledajans-reviews-title,
+body .ledajans-blog-title,
+body .ledajans-projects-faq > h2,
+body .ledajans-projects-cta h2 { font-weight: 800 !important; letter-spacing: -.04em !important; }
+body .ledajans-projects-title, body .ledajans-reviews-title, body .ledajans-blog-title { font-size: clamp(2.1rem, 4.2vw, 3.4rem) !important; line-height: 1.05 !important; }
+body .ledajans-home-marquee-title { font-size: clamp(1.8rem, 3vw, 2.5rem) !important; }
+
+/* ================= HERO ================= */
+body .la1.ledajans-hero { isolation: isolate; }
+/* LED panel dokusu */
+body .la1-shade::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: var(--lx-led-w); background-size: 7px 7px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, transparent 30%, #000 85%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, transparent 30%, #000 85%);
+  opacity: .55;
+}
+/* Yavaşça aşağı kayan tarama ışığı */
+body .la1-shade::before {
+  content: ""; position: absolute; left: 0; right: 0; height: 38%; top: -40%; pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(244, 111, 44, .09) 50%, transparent);
+  animation: lx-scan 7s linear infinite;
+}
+@keyframes lx-scan { to { top: 110%; } }
+body .la1-stage::before {
+  content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: min(900px, 90vw); height: 420px;
+  transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(244, 111, 44, .22), transparent);
+  filter: blur(10px); animation: lx-breathe 6s ease-in-out infinite;
+}
+body .la1-stage { position: relative; z-index: 2; }
+@keyframes lx-breathe { 0%, 100% { opacity: .6; transform: translate(-50%, -50%) scale(1); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); } }
+body .la1 h1 { font-size: clamp(2.6rem, 5.6vw, 5.2rem) !important; font-weight: 800 !important; letter-spacing: -.045em !important; line-height: 1.02 !important; }
+body .la1-lead { font-size: clamp(1rem, 1.35vw, 1.2rem) !important; color: rgba(255, 255, 255, .82) !important; }
+body .la1-btn { min-height: 56px; padding-left: 30px !important; padding-right: 30px !important; letter-spacing: .06em; }
+body .la1-play { width: 56px !important; height: 56px; }
+body .la1-play::after {
+  content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .45);
+  animation: lx-ping 2.2s var(--lx-ease) infinite; pointer-events: none;
+}
+body .la1-play { position: relative; }
+@keyframes lx-ping { from { transform: scale(.85); opacity: 1; } to { transform: scale(1.45); opacity: 0; } }
+body .la1-proof {
+  display: inline-flex !important; align-items: center; gap: 10px; padding: 10px 20px !important; border-radius: 999px;
+  background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .16) !important;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: rgba(255, 255, 255, .9) !important;
+}
+body .la1-proof::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #2bd576; box-shadow: 0 0 0 4px rgba(43, 213, 118, .2); animation: lx-blink 2s ease-in-out infinite; }
+@keyframes lx-blink { 50% { box-shadow: 0 0 0 7px rgba(43, 213, 118, 0); } }
+/* Aşağı kaydır göstergesi */
+body .la1.ledajans-hero::before {
+  content: ""; position: absolute; z-index: 3; left: 50%; bottom: 26px; width: 26px; height: 42px; margin-left: -13px;
+  border: 2px solid rgba(255, 255, 255, .5); border-radius: 14px; pointer-events: none;
+  background: radial-gradient(circle, #fff 0 2.5px, transparent 3px) 50% 8px / 6px 6px no-repeat;
+  animation: lx-mouse 1.8s var(--lx-ease) infinite;
+}
+@keyframes lx-mouse { 0% { background-position: 50% 8px; } 70%, 100% { background-position: 50% 24px; } }
+@media (max-width: 900px) { body .la1.ledajans-hero::before { display: none; } }
+
+/* ================= SERTİFİKALAR: koyu LED bant ================= */
+body .ledajans-home-certs {
+  position: relative; isolation: isolate; overflow: hidden;
+  background: var(--lx-ink) !important; padding-top: 72px !important; padding-bottom: 72px !important;
+}
+body .ledajans-home-certs::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: var(--lx-led); background-size: 9px 9px; opacity: .35;
+  -webkit-mask-image: linear-gradient(90deg, #000, transparent 30%, transparent 70%, #000); mask-image: linear-gradient(90deg, #000, transparent 30%, transparent 70%, #000);
+}
+body .ledajans-home-certs::after {
+  content: ""; position: absolute; z-index: -1; left: 50%; top: -200px; width: 900px; height: 400px; transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(244, 111, 44, .25), transparent); pointer-events: none;
+}
+body .ledajans-home-certs .ledajans-home-marquee-title { color: #fff !important; }
+body .ledajans-home-certs .ledajans-home-marquee-sub { color: rgba(255, 255, 255, .6) !important; }
+body .ledajans-home-certs .ledajans-home-marquee-eyebrow { background: rgba(244, 111, 44, .14) !important; border-color: rgba(244, 111, 44, .4) !important; color: var(--lx-o-2) !important; }
+body .ledajans-home-cert-card { background: #fff !important; border-color: rgba(255, 255, 255, .1) !important; box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .7) !important; }
+body .ledajans-home-cert-card:hover { box-shadow: 0 24px 50px -16px rgba(0, 0, 0, .8), 0 0 0 2px var(--lx-o) !important; }
+
+/* ================= MARKALAR ================= */
+body .ledajans-brands, body section:has(> .ledajans-brands-slider) { background: linear-gradient(180deg, #fff, var(--lx-bg-2)) !important; }
+body .ledajans-brand-card { background: #fff !important; }
+
+/* ================= HAKKIMIZDA ================= */
+body .ledajans-about-image-container { position: relative; }
+body .ledajans-about-image-container::before {
+  content: ""; position: absolute; z-index: 0; inset: -18px; border-radius: 50%;
+  border: 2px dashed rgba(244, 111, 44, .45); animation: lx-spin 40s linear infinite; pointer-events: none;
+}
+body .ledajans-about-image-container::after {
+  content: ""; position: absolute; z-index: -1; width: 200px; height: 200px; right: -30px; bottom: -30px;
+  background-image: var(--lx-led); background-size: 12px 12px; opacity: .9; pointer-events: none;
+}
+@keyframes lx-spin { to { transform: rotate(360deg); } }
+body .ledajans-about-image { position: relative; z-index: 1; }
+body .ledajans-about-badge {
+  background: rgba(255, 255, 255, .85) !important; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border: 1px solid rgba(244, 111, 44, .35) !important; border-radius: 20px !important; z-index: 2;
+}
+body .ledajans-about-badge-number {
+  background: var(--lx-grad); -webkit-background-clip: text; background-clip: text; color: transparent !important; font-weight: 800 !important;
+}
+body .ledajans-about-title { font-weight: 800 !important; }
+body .ledajans-about-title .highlight {
+  background: var(--lx-grad); -webkit-background-clip: text; background-clip: text; color: transparent !important;
+}
+body .ledajans-about-links { gap: 10px !important; }
+body a.ledajans-about-link {
+  display: flex !important; align-items: center; gap: 10px; padding: 12px 16px !important; border-radius: 14px !important;
+  background: #fff; border: 1px solid var(--lx-line); box-shadow: var(--lx-shadow-1); font-weight: 600; color: var(--lx-head) !important;
+  transition: transform .4s var(--lx-ease), border-color .3s, box-shadow .4s, color .3s !important;
+}
+body a.ledajans-about-link::after { content: "→"; margin-left: auto; color: var(--lx-o); opacity: 0; transform: translateX(-6px); transition: all .35s var(--lx-ease); }
+body a.ledajans-about-link:hover { transform: translateY(-2px) !important; border-color: rgba(244, 111, 44, .45); box-shadow: var(--lx-shadow-2); color: var(--lx-o) !important; }
+body a.ledajans-about-link:hover::after { opacity: 1; transform: none; }
+body a.ledajans-about-link .dot, body a.ledajans-about-link > span:first-child { flex: none; }
+
+/* ================= İÇ / DIŞ MEKAN ================= */
+body .ledajans-indoor-title, body .ledajans-outdoor-title {
+  font-weight: 800 !important; font-size: clamp(2.4rem, 4.6vw, 4rem) !important; line-height: 1 !important;
+  color: var(--lx-head) !important; position: relative; padding-bottom: 18px;
+}
+body .ledajans-indoor-title::after, body .ledajans-outdoor-title::after {
+  content: ""; position: absolute; left: 0; bottom: 0; width: 72px; height: 5px; border-radius: 5px; background: var(--lx-grad);
+}
+body .ledajans-indoor-image-wrapper, body .ledajans-outdoor-image-wrapper { position: relative; isolation: isolate; }
+/* İç mekan: şeffaf ürün görseli → arkada turuncu ışık halesi + LED noktaları */
+body .ledajans-indoor-image-wrapper::before {
+  content: ""; position: absolute; z-index: -1; inset: 5%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(244, 111, 44, .30), rgba(244, 111, 44, .08) 60%, transparent);
+}
+body .ledajans-indoor-image-wrapper::after {
+  content: ""; position: absolute; z-index: -2; width: 42%; height: 42%; left: 0; top: 2%; pointer-events: none;
+  background-image: var(--lx-led); background-size: 12px 12px;
+  -webkit-mask-image: radial-gradient(closest-side, #000, transparent); mask-image: radial-gradient(closest-side, #000, transparent);
+}
+/* Dış mekan: fotoğrafın arkasında kaydırılmış turuncu çerçeve */
+body .ledajans-outdoor-image-wrapper::before {
+  content: ""; position: absolute; z-index: -1; inset: 26px 26px -26px -26px; border-radius: 28px; pointer-events: none;
+  background: var(--lx-grad);
+}
+body .ledajans-outdoor-image-wrapper::after {
+  content: ""; position: absolute; z-index: -2; width: 40%; height: 40%; right: -40px; top: -40px; pointer-events: none;
+  background-image: var(--lx-led); background-size: 12px 12px;
+}
+body .ledajans-outdoor-image-wrapper img { border-radius: 24px; box-shadow: 0 30px 60px -20px rgba(11, 15, 22, .45); }
+body .ledajans-indoor-feature, body .ledajans-outdoor-feature { background: #fff !important; position: relative; overflow: hidden; }
+body .ledajans-indoor-feature::before, body .ledajans-outdoor-feature::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--lx-grad);
+  transform: scaleY(0); transform-origin: top; transition: transform .5s var(--lx-ease);
+}
+body .ledajans-indoor-feature:hover::before, body .ledajans-outdoor-feature:hover::before { transform: scaleY(1); }
+body .ledajans-indoor-tag, body .ledajans-outdoor-tag { background: #fff !important; box-shadow: var(--lx-shadow-1); }
+
+/* ================= ÜRÜNLER (kaydırıcı kartları) ================= */
+body .products-card-inner {
+  border-radius: 24px !important; border: 1px solid var(--lx-line) !important; box-shadow: var(--lx-shadow-1) !important; position: relative;
+}
+body .products-card-inner > div:first-child {
+  background: radial-gradient(120% 90% at 50% 0%, #fff 0%, #f3f4f7 100%) !important; position: relative;
+}
+body .products-card-inner > div:first-child::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .5s;
+  background-image: var(--lx-led); background-size: 10px 10px;
+  -webkit-mask-image: linear-gradient(0deg, #000, transparent 70%); mask-image: linear-gradient(0deg, #000, transparent 70%);
+}
+body .products-card-inner:hover > div:first-child::after { opacity: .5; }
+body .products-card-inner::after {
+  content: ""; position: absolute; left: 24px; right: 24px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--lx-grad);
+  transform: scaleX(0); transition: transform .5s var(--lx-ease);
+}
+body .products-card-inner:hover::after { transform: scaleX(1); }
+body .products-card-inner h3 { color: var(--lx-head) !important; letter-spacing: -.02em; transition: color .3s; }
+body .products-card-inner:hover h3 { color: var(--lx-o) !important; }
+
+/* ================= PROJELER ================= */
+body .ledajans-project-card { border-radius: 22px !important; overflow: hidden; background: #fff !important; }
+body .ledajans-project-image-wrap::after { opacity: .6 !important; background: linear-gradient(180deg, transparent 50%, rgba(11, 15, 22, .55)) !important; }
+body .ledajans-project-card:hover .ledajans-project-image-wrap::after { opacity: 1 !important; }
+body .ledajans-project-category {
+  background: rgba(11, 15, 22, .55) !important; color: #fff !important; border: 1px solid rgba(255, 255, 255, .25);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); z-index: 2;
+}
+body .ledajans-project-category::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--lx-o); margin-right: 6px; vertical-align: middle; }
+body .ledajans-project-title { font-weight: 800 !important; letter-spacing: -.02em; }
+body .ledajans-project-link { color: var(--lx-o) !important; }
+
+/* Sektör kartları: dev numaralar */
+body .ledajans-projects-sector { position: relative; overflow: hidden; background: #fff !important; }
+body .ledajans-projects-sector-icon {
+  width: auto !important; height: auto !important; background: none !important; box-shadow: none !important;
+  font-size: 3rem !important; font-weight: 800 !important; line-height: 1 !important; letter-spacing: -.05em;
+  color: transparent !important; -webkit-text-stroke: 1.5px var(--lx-o); padding: 0 !important; margin-bottom: 10px; display: block;
+  transition: color .4s, transform .5s var(--lx-ease) !important;
+}
+body .ledajans-projects-sector:hover .ledajans-projects-sector-icon { color: var(--lx-o) !important; transform: translateY(-3px) !important; }
+body .ledajans-projects-sector strong { font-size: 1.1rem; color: var(--lx-head); }
+
+/* Koyu "referans neden önemli" kartı */
+body .ledajans-projects-copy { position: relative; overflow: hidden; isolation: isolate; border-radius: 28px !important; }
+body .ledajans-projects-copy::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .45;
+  background-image: var(--lx-led-w); background-size: 8px 8px;
+  -webkit-mask-image: linear-gradient(135deg, transparent 40%, #000); mask-image: linear-gradient(135deg, transparent 40%, #000);
+}
+body .ledajans-projects-copy-stat { transition: transform .4s var(--lx-ease), border-color .3s, background .3s !important; }
+body .ledajans-projects-copy-stat:hover { transform: translateY(-3px); border-color: rgba(244, 111, 44, .6) !important; background: rgba(244, 111, 44, .12) !important; }
+
+/* CTA bandı: LED doku daha belirgin */
+body .ledajans-projects-cta::after { background-image: var(--lx-led) !important; background-size: 10px 10px !important; opacity: .28 !important; }
+body .ledajans-projects-cta h2 { font-size: clamp(2.2rem, 4.4vw, 3.6rem) !important; line-height: 1.04 !important; }
+
+/* ================= SSS ================= */
+body .ledajans-projects-faq > h2 { font-size: clamp(2rem, 3.4vw, 2.8rem) !important; }
+body details { background: #fff !important; padding: 0 !important; }
+body details > summary {
+  list-style: none; position: relative; padding: 20px 64px 20px 24px !important; font-weight: 700; font-size: 1.02rem; color: var(--lx-head);
+}
+body details > summary::-webkit-details-marker { display: none; }
+body details > summary::marker { content: ""; }
+body details > summary::after {
+  content: "+"; position: absolute; right: 18px; top: 50%; width: 32px; height: 32px; margin-top: -16px; border-radius: 50%;
+  display: grid; place-items: center; font: 500 22px/1 system-ui, sans-serif; color: var(--lx-o);
+  background: var(--lx-o-soft); transition: transform .45s var(--lx-ease), background .3s, color .3s;
+}
+body details[open] > summary::after { transform: rotate(135deg); background: var(--lx-o); color: #fff; }
+body details > *:not(summary) { padding: 0 24px 20px !important; margin: 0 !important; }
+
+/* ================= YORUMLAR ================= */
+body .ledajans-review-card { position: relative; overflow: hidden; border-radius: 24px !important; }
+body .ledajans-review-card::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--lx-grad);
+}
+body .ledajans-review-quote { position: absolute !important; right: 18px; top: 14px; transform: scale(2.6); transform-origin: top right; opacity: .12 !important; }
+body .ledajans-review-stars svg { filter: drop-shadow(0 2px 6px rgba(244, 111, 44, .45)); }
+body .ledajans-review-name { color: var(--lx-head) !important; font-weight: 800 !important; }
+
+/* ================= BLOG KARTLARI ================= */
+body .ledajans-blog-card { border-radius: 24px !important; overflow: hidden; }
+body .ledajans-blog-card-date {
+  display: inline-block; padding: 5px 12px; border-radius: 999px; background: var(--lx-o-soft); color: var(--lx-o) !important; font-weight: 700; font-size: .75rem !important;
+}
+body .ledajans-blog-card-title { font-weight: 800 !important; letter-spacing: -.02em; }
+
+/* ================= FOOTER ================= */
+body footer.ledajans-footer { padding-top: 90px !important; }
+body .ledajans-footer-inner::before {
+  content: ""; position: absolute; right: -40px; top: -60px; width: 360px; height: 260px; pointer-events: none;
+  background-image: var(--lx-led); background-size: 11px 11px; opacity: .35;
+  -webkit-mask-image: radial-gradient(closest-side, #000, transparent); mask-image: radial-gradient(closest-side, #000, transparent);
+}
+body .ledajans-footer-socials a {
+  width: 40px; height: 40px; display: inline-grid !important; place-items: center; border-radius: 12px;
+  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1);
+}
+body .ledajans-footer-socials a:hover { background: var(--lx-o) !important; color: #fff !important; border-color: transparent; }
+
+/* ================= İÇ SAYFA HERO'LARI ================= */
+body .ledajans-blog-hero, body .ledajans-iletisim-hero { min-height: 340px; display: flex; align-items: center; }
+body .ledajans-blog-hero-inner, body .ledajans-iletisim-hero-icerik { width: 100%; }
+body .ledajans-blog-hero-overlay::after, body .ledajans-iletisim-hero-overlay::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: var(--lx-led-w); background-size: 7px 7px; opacity: .7;
+  -webkit-mask-image: linear-gradient(90deg, transparent 35%, #000); mask-image: linear-gradient(90deg, transparent 35%, #000);
+}
+body .ledajans-blog-hero-title, body .ledajans-iletisim-hero-baslik { font-size: clamp(2.4rem, 5vw, 4.2rem) !important; font-weight: 800 !important; line-height: 1.02 !important; }
+body .ledajans-blog-hero-title::before, body .ledajans-iletisim-hero-baslik::before {
+  content: ""; display: block; width: 56px; height: 4px; border-radius: 4px; background: var(--lx-grad); margin-bottom: 18px;
+}
+
+/* ================= ÜRÜN SAYFASI İÇERİĞİ ================= */
+body .control-cards-content { counter-reset: lxsec; }
+body .control-cards-title { font-weight: 800 !important; letter-spacing: -.035em !important; font-size: clamp(1.7rem, 2.6vw, 2.3rem) !important; border-bottom: 0 !important; position: relative; padding-bottom: 16px !important; }
+body .control-cards-title::after { content: ""; position: absolute; left: 0; bottom: 0; width: 80px; height: 4px; border-radius: 4px; background: var(--lx-grad); }
+body .control-cards-section { position: relative; counter-increment: lxsec; padding: 26px 84px 26px 28px !important; background: #fff !important; }
+body .control-cards-section::after {
+  content: counter(lxsec, decimal-leading-zero); position: absolute; right: 22px; top: 14px;
+  font: 800 2.4rem/1 "Kumbh Sans", sans-serif; letter-spacing: -.05em; color: transparent;
+  -webkit-text-stroke: 1px rgba(244, 111, 44, .35); pointer-events: none;
+}
+body .control-cards-content-section-title { font-size: 1.15rem !important; font-weight: 800 !important; color: var(--lx-head) !important; }
+body .product-sidebar-link { font-weight: 600; }
+body .product-sidebar-link.active::after { content: "→"; position: absolute; right: 16px; }
+
+/* ================= İLETİŞİM ================= */
+body .ledajans-iletisim-sol {
+  background: #fff; border: 1px solid var(--lx-line); border-radius: 28px; padding: 32px !important;
+  box-shadow: 0 30px 60px -30px rgba(11, 15, 22, .25);
+}
+body .ledajans-iletisim-baslik, body .ledajans-iletisim > h2 { font-weight: 800 !important; letter-spacing: -.035em !important; }
+body .ledajans-ofis-kart { position: relative; overflow: hidden; }
+body .ledajans-ofis-kart::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--lx-grad); transform: scaleX(.2); transform-origin: left; transition: transform .6s var(--lx-ease); }
+body .ledajans-ofis-kart:hover::before { transform: scaleX(1); }
+body .ledajans-ofis-isim { font-weight: 800 !important; color: var(--lx-head) !important; font-size: 1.15rem !important; }
+
+/* ================= BLOG YAZISI ================= */
+body.single-post .wp-sidebar, body.single-post .sidebar { position: sticky; top: 100px; }
+body.single-post .entry-title { font-size: clamp(1.8rem, 3vw, 2.6rem) !important; font-weight: 800 !important; line-height: 1.1 !important; }
+body.single-post .post-block-small .entry-title, body.single-post .sidebar .entry-title, body.single-post .wp-sidebar .entry-title { font-size: 15px !important; line-height: 1.35 !important; font-weight: 700 !important; letter-spacing: -.01em; }
+body .ledajans-seo-article > h2:first-child { font-size: clamp(1.6rem, 2.4vw, 2.1rem) !important; letter-spacing: -.03em; }
+body .ledajans-seo-article > p:first-of-type { font-size: 1.08rem; color: var(--lx-head) !important; }
+
+/* ---- Başlıklar maske ile açılır (JS .lx-title ekler) ---- */
+.lx-js .lx-title { clip-path: inset(0 0 100% 0); transform: translateY(24px); transition: clip-path 1.1s var(--lx-ease), transform 1.1s var(--lx-ease); }
+.lx-js .lx-title.lx-in { clip-path: inset(0 0 -10% 0); transform: none; }
+
+@media (max-width: 767px) {
+  body .ledajans-outdoor-image-wrapper::before { inset: 14px 14px -14px -14px; }
+  body .control-cards-section { padding: 22px 18px !important; }
+  body .control-cards-section::after { font-size: 1.5rem; right: 12px; top: 10px; opacity: .6; }
+  body .ledajans-iletisim-sol { padding: 20px !important; border-radius: 20px; }
+  body .ledajans-blog-hero, body .ledajans-iletisim-hero { min-height: 260px; }
+}
+@media (prefers-reduced-motion: reduce) { .lx-js .lx-title { clip-path: none !important; transform: none !important; } }
+
 CSS;
     $js = <<<'JS'
 /* =====================================================================
@@ -751,6 +1077,53 @@ CSS;
     nums.forEach(function (n) { io.observe(n); });
   }
 
+
+  /* 5) Bölüm başlıkları maske ile açılır */
+  function titles() {
+    if (!('IntersectionObserver' in w)) return;
+    var sel = '.ledajans-projects-title, .ledajans-reviews-title, .ledajans-blog-title, .ledajans-home-marquee-title, .ledajans-about-title, .ledajans-indoor-title, .ledajans-outdoor-title, .ledajans-projects-faq > h2, .ledajans-projects-cta h2, .control-cards-title, .ledajans-projects-copy h2';
+    var list = [];
+    d.querySelectorAll(sel).forEach(function (el) {
+      if (inHero(el) || aboveFold(el)) return;
+      if (el.closest('.lx-reveal')) { el.closest('.lx-reveal').classList.add('lx-in'); }
+      el.classList.add('lx-title'); list.push(el);
+    });
+    // Gizli (clip-path) başlık kendisi gözlenemez → kapsayıcısını gözle
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        (en.target._lxTitles || []).forEach(function (t) { t.classList.add('lx-in'); });
+        io.unobserve(en.target);
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0 });
+    list.forEach(function (el) {
+      var host = el.parentElement || el;
+      (host._lxTitles = host._lxTitles || []).push(el);
+      io.observe(host);
+    });
+  }
+
+  /* 6) Paralaks: hero görseli ve iç/dış mekan görselleri */
+  function parallax() {
+    var items = [];
+    d.querySelectorAll('.la1-poster').forEach(function (el) { items.push({ el: el, k: 0.22, hero: true }); });
+    d.querySelectorAll('.ledajans-indoor-image-wrapper img, .ledajans-outdoor-image-wrapper img').forEach(function (el) { items.push({ el: el, k: -0.06 }); });
+    if (!items.length) return;
+    var ticking = false;
+    function run() {
+      var vh = w.innerHeight;
+      items.forEach(function (it) {
+        var r = it.el.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        var y = it.hero ? w.scrollY * it.k : ((r.top + r.height / 2) - vh / 2) * it.k;
+        it.el.style.translate = '0 ' + y.toFixed(1) + 'px';
+      });
+      ticking = false;
+    }
+    w.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(run); } }, { passive: true });
+    run();
+  }
+
   /* Önizleme çubuğunda bulunulan sayfayı işaretle (canlıda bu çubuk yok) */
   function markPreviewBar() {
     var bar = d.querySelector('.lx-preview-bar');
@@ -764,7 +1137,7 @@ CSS;
     try {
       root.classList.add('lx-js');
       progressBar();
-      if (!reduce) { reveal(); cursorGlow(); countUp(); }
+      if (!reduce) { reveal(); titles(); cursorGlow(); countUp(); parallax(); }
       markPreviewBar();
     } catch (e) {
       root.classList.remove('lx-js');
@@ -774,10 +1147,10 @@ CSS;
 })();
 
 JS;
-    wp_register_style('ledajans-ui-2027', false, array(), '1.0.0');
+    wp_register_style('ledajans-ui-2027', false, array(), '2.0.0');
     wp_enqueue_style('ledajans-ui-2027');
     wp_add_inline_style('ledajans-ui-2027', $css);
-    wp_register_script('ledajans-ui-2027', '', array(), '1.0.0', true);
+    wp_register_script('ledajans-ui-2027', '', array(), '2.0.0', true);
     wp_enqueue_script('ledajans-ui-2027');
     wp_add_inline_script('ledajans-ui-2027', $js);
 }, 999);

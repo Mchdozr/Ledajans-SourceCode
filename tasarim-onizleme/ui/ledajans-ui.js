@@ -138,6 +138,53 @@
     nums.forEach(function (n) { io.observe(n); });
   }
 
+
+  /* 5) Bölüm başlıkları maske ile açılır */
+  function titles() {
+    if (!('IntersectionObserver' in w)) return;
+    var sel = '.ledajans-projects-title, .ledajans-reviews-title, .ledajans-blog-title, .ledajans-home-marquee-title, .ledajans-about-title, .ledajans-indoor-title, .ledajans-outdoor-title, .ledajans-projects-faq > h2, .ledajans-projects-cta h2, .control-cards-title, .ledajans-projects-copy h2';
+    var list = [];
+    d.querySelectorAll(sel).forEach(function (el) {
+      if (inHero(el) || aboveFold(el)) return;
+      if (el.closest('.lx-reveal')) { el.closest('.lx-reveal').classList.add('lx-in'); }
+      el.classList.add('lx-title'); list.push(el);
+    });
+    // Gizli (clip-path) başlık kendisi gözlenemez → kapsayıcısını gözle
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        (en.target._lxTitles || []).forEach(function (t) { t.classList.add('lx-in'); });
+        io.unobserve(en.target);
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0 });
+    list.forEach(function (el) {
+      var host = el.parentElement || el;
+      (host._lxTitles = host._lxTitles || []).push(el);
+      io.observe(host);
+    });
+  }
+
+  /* 6) Paralaks: hero görseli ve iç/dış mekan görselleri */
+  function parallax() {
+    var items = [];
+    d.querySelectorAll('.la1-poster').forEach(function (el) { items.push({ el: el, k: 0.22, hero: true }); });
+    d.querySelectorAll('.ledajans-indoor-image-wrapper img, .ledajans-outdoor-image-wrapper img').forEach(function (el) { items.push({ el: el, k: -0.06 }); });
+    if (!items.length) return;
+    var ticking = false;
+    function run() {
+      var vh = w.innerHeight;
+      items.forEach(function (it) {
+        var r = it.el.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        var y = it.hero ? w.scrollY * it.k : ((r.top + r.height / 2) - vh / 2) * it.k;
+        it.el.style.translate = '0 ' + y.toFixed(1) + 'px';
+      });
+      ticking = false;
+    }
+    w.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(run); } }, { passive: true });
+    run();
+  }
+
   /* Önizleme çubuğunda bulunulan sayfayı işaretle (canlıda bu çubuk yok) */
   function markPreviewBar() {
     var bar = d.querySelector('.lx-preview-bar');
@@ -151,7 +198,7 @@
     try {
       root.classList.add('lx-js');
       progressBar();
-      if (!reduce) { reveal(); cursorGlow(); countUp(); }
+      if (!reduce) { reveal(); titles(); cursorGlow(); countUp(); parallax(); }
       markPreviewBar();
     } catch (e) {
       root.classList.remove('lx-js');
