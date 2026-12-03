@@ -59,58 +59,23 @@ body a { transition: color .25s var(--lx-ease), background-color .25s var(--lx-e
 /* Üstte kaydırma ilerleme çubuğu */
 .lx-progress {
   position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 100000; pointer-events: none;
-  background: var(--lx-grad); transform-origin: 0 50%; transform: scaleX(var(--lx-p, 0));
-  box-shadow: 0 0 12px var(--lx-o-glow);
+  background: linear-gradient(90deg, rgba(255,255,255,.75), #fff); transform-origin: 0 50%; transform: scaleX(var(--lx-p, 0));
+  box-shadow: 0 0 10px rgba(255, 255, 255, .6);
 }
 
-/* ---------- 1. Header: koyu cam + turuncu vurgu ---------- */
-html body .gv-sticky-menu,
-html body .elementor-element-123bc72.gv-sticky-menu {
-  background: rgba(11, 15, 22, .86) !important;
-  -webkit-backdrop-filter: saturate(160%) blur(16px);
-  backdrop-filter: saturate(160%) blur(16px);
-  border-bottom: 1px solid rgba(255, 255, 255, .06);
-  transition: background-color .4s var(--lx-ease), box-shadow .4s var(--lx-ease);
-}
-html body .gv-sticky-menu::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none;
-  background: linear-gradient(90deg, transparent, var(--lx-o) 20%, var(--lx-o-2) 50%, var(--lx-o) 80%, transparent);
-  opacity: .9;
-}
-html body header.wp-site-header,
-html body .wp-site-header,
-html body .header-builder-frontend,
-html body .header-builder-inner,
-html body .header-main-wrapper,
-html body .header_default_screen,
-html body .elementor-43,
-html body .elementor-element-a231664,
-html body .elementor-element-a231664 > .elementor-container { background: var(--lx-ink) !important; }
-html body .gv-sticky-wrapper.is-fixed .gv-sticky-menu,
-html.ledajans-header-scrolled body .gv-sticky-wrapper.is-fixed > .gv-sticky-menu,
-html.ledajans-header-scrolled body .elementor-element-123bc72.gv-sticky-menu {
-  background: rgba(11, 15, 22, .9) !important;
-  box-shadow: 0 12px 40px -12px rgba(0, 0, 0, .55);
-}
+/* ---------- 1. Header: TURUNCU KALIR (sitenin mevcut rengi) ----------
+   Sadece menü hover çizgisi, açılır menü ve geçişler iyileştirildi. */
 
-/* Menü linkleri: alttan büyüyen turuncu çizgi */
-body .gva-main-menu > li > a {
-  position: relative; color: rgba(255, 255, 255, .86) !important; font-weight: 600; letter-spacing: .01em;
-}
+/* Menü linkleri: alttan büyüyen beyaz çizgi */
+body .gva-main-menu > li > a { position: relative; }
 body .gva-main-menu > li > a::after {
   content: ""; position: absolute; left: 50%; right: 50%; bottom: -8px; height: 2px; border-radius: 2px;
-  background: var(--lx-o); transition: left .35s var(--lx-ease), right .35s var(--lx-ease);
+  background: #fff; transition: left .35s var(--lx-ease), right .35s var(--lx-ease);
 }
-body .gva-main-menu > li:hover > a,
-body .gva-main-menu > li.current-menu-item > a,
-body .gva-main-menu > li.current-menu-parent > a,
-body .gva-main-menu > li.current_page_item > a { color: #fff !important; }
 body .gva-main-menu > li:hover > a::after,
 body .gva-main-menu > li.current-menu-item > a::after,
 body .gva-main-menu > li.current-menu-parent > a::after,
 body .gva-main-menu > li.current_page_item > a::after { left: 14%; right: 14%; }
-body .gva-main-menu > li.current-menu-item > a .menu-title,
-body .gva-main-menu > li.current-menu-parent > a .menu-title { color: var(--lx-o-2); }
 
 /* Açılır menü: yüzen kart */
 body .gva-main-menu .submenu-inner,
@@ -130,7 +95,6 @@ body .gva-main-menu .sub-menu li a:hover { background: var(--lx-o-soft); color: 
 /* Header telefonları */
 body .ledajans-header-phone-row { transition: transform .3s var(--lx-ease), opacity .3s; }
 body .ledajans-header-phone-row:hover { transform: translateX(-3px); }
-body .ledajans-header-phone-icon { color: var(--lx-o) !important; }
 
 /* ---------- 2. Butonlar ---------- */
 body .la1-btn-primary,
@@ -531,24 +495,6 @@ body .ledajans-footer-socials a:hover { transform: translateY(-3px); color: var(
 /* Sabit WhatsApp / FAB */
 body .la-fab-menu a, body .chaty-widget .chaty-channel, body [class*="whatsapp"] .chaty-i-trigger {
   transition: transform .35s var(--lx-ease), box-shadow .35s !important;
-}
-
-/* ---------- 10b. Anasayfa: şeffaf header hero'nun üstünde ---------- */
-@media (min-width: 1025px) {
-  body.home .wrapper-page > header.wp-site-header { position: absolute; left: 0; right: 0; top: 0; z-index: 60; background: transparent !important; }
-  body.home .wrapper-page > header.wp-site-header .header_default_screen,
-  body.home .wrapper-page > header.wp-site-header .header-builder-inner,
-  body.home .wrapper-page > header.wp-site-header .header-main-wrapper,
-  body.home .wrapper-page > header.wp-site-header .elementor-43,
-  body.home .wrapper-page > header.wp-site-header .wp-site-header,
-  body.home .wrapper-page > header.wp-site-header .header-builder-frontend,
-  body.home .wrapper-page > header.wp-site-header .elementor-element-a231664,
-  body.home .wrapper-page > header.wp-site-header .elementor-element-a231664 > .elementor-container { background: transparent !important; }
-  html body.home .gv-sticky-wrapper:not(.is-fixed) .gv-sticky-menu {
-    background: linear-gradient(180deg, rgba(11, 15, 22, .6), rgba(11, 15, 22, 0)) !important;
-    -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom-color: transparent;
-  }
-  html body.home .gv-sticky-wrapper:not(.is-fixed) .gv-sticky-menu::after { opacity: 0; }
 }
 
 /* ---------- 10c. Bölüm başlıkları altına turuncu çizgi ---------- */

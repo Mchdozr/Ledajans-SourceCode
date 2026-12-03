@@ -30,8 +30,14 @@ Tarayıcıda **http://localhost:8080** adresini aç. Altta çıkan çubuktan 5 �
 - `ui/ledajans-ui.js` — kaydırınca belirme, üst ilerleme çubuğu, kartlarda ışık, sayaç
 - `server.py` — önizleme sunucusu (canlıya taşınmaz)
 
-## Onaydan sonra canlıya alma (henüz YAPILMADI)
+## Canlıya alma (Cursor'da, .env dosyası olan bilgisayarda)
 
-1. `ui/ledajans-ui.css` → WP Code Snippets (CSS, site geneli) veya Görünüm → Özelleştir → Ek CSS
-2. `ui/ledajans-ui.js` → WP Code Snippets (JS, footer)
-3. Önbelleği temizle. Geri almak için iki snippet'i kapatmak yeterli.
+Header turuncu kalır (onaylandı). Diğer tüm görünüm değişiklikleri tek eklentide:
+
+```bash
+python3 scripts/build-ui-2027-plugin.py      # tasarim-onizleme/ui → wordpress-ui-2027.php
+python3 scripts/install-ui-2027-plugin.py    # eklentiyi yükler ve etkinleştirir
+```
+
+Sonra site önbelleğini (LiteSpeed/WP Rocket vb.) temizle.
+**Geri almak:** WP Admin → Eklentiler → "LEDAJANS UI 2027" → Devre dışı bırak.
